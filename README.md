@@ -12,7 +12,7 @@ Aplikasi mobile untuk menyimpan dan mengelola kartu identitas digital. Scan, sim
 - Data tersimpan terenkripsi di perangkat (expo-secure-store)
 - Crop dan kompres gambar
 
-> **Privasi:** OCR mengirim foto kartu ke `api.ocr.space` memakai API key demo publik (`OCR_API_KEY` di `src/lib/ocr.ts`). Gambar keluar dari perangkat dan kuota dipakai bersama. Ganti dengan key sendiri atau OCR on-device sebelum dipakai untuk data nyata.
+> **Privasi:** OCR mengirim foto kartu ke `api.ocr.space`. Aplikasi meminta persetujuan sekali sebelum foto pertama dikirim; jika ditolak, data diisi manual. Tanpa key sendiri, aplikasi memakai key demo publik (`helloworld`, kuota dipakai bersama). Salin `.env.example` ke `.env` dan isi `EXPO_PUBLIC_OCR_SPACE_API_KEY` dengan key sendiri. Variabel `EXPO_PUBLIC_*` ikut masuk bundle, jadi bukan rahasia.
 
 ## Getting Started
 

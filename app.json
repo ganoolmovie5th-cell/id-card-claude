@@ -29,10 +29,8 @@
           "backgroundColor": "#0C3552"
         }
       ],
-      "expo-camera",
       "expo-image-picker",
-      "expo-secure-store",
-      "expo-asset"
+      "expo-secure-store"
     ],
     "extra": {
       "eas": {

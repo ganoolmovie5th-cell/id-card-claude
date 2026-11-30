@@ -6,3 +6,4 @@ dist/
 # AI IDE config
 .kiro/
 .claude/
+.env

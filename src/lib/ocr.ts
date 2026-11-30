@@ -1,7 +1,9 @@
 import type { KTPData } from '../types/card'
 
 const OCR_API_URL = 'https://api.ocr.space/parse/image'
-const OCR_API_KEY = 'helloworld'
+// Key demo publik ocr.space (kuota dipakai bersama). Isi EXPO_PUBLIC_OCR_SPACE_API_KEY dengan key sendiri.
+// Catatan: variabel EXPO_PUBLIC_* ikut masuk bundle, jadi bukan rahasia.
+const OCR_API_KEY = process.env.EXPO_PUBLIC_OCR_SPACE_API_KEY || 'helloworld'
 
 export interface OCRResult {
   text: string

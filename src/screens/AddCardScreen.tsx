@@ -3,7 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Alert,
 import { SafeAreaView } from 'react-native-safe-area-context'
 import * as ImagePicker from 'expo-image-picker'
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator'
-import { addCard } from '../lib/storage'
+import { addCard, getOcrConsent, setOcrConsent } from '../lib/storage'
 import { recognizeText } from '../lib/ocr'
 import { CARD_LABELS, type CardType, type IDCard, type KTPData } from '../types/card'
 
@@ -26,6 +26,21 @@ export default function AddCardScreen({ navigation }: any) {
     setKtpData(prev => ({ ...prev, [field]: value }))
   }
 
+  // Foto kartu dikirim ke ocr.space (pihak ketiga). Minta persetujuan sekali, simpan di secure store.
+  const askOcrConsent = async (): Promise<boolean> => {
+    if (await getOcrConsent()) return true
+    return new Promise(resolve => {
+      Alert.alert(
+        'Kirim foto untuk scan?',
+        'Untuk membaca teks otomatis, foto kartu dikirim ke layanan OCR pihak ketiga (ocr.space). Tanpa itu, isi data secara manual.',
+        [
+          { text: 'Isi manual', style: 'cancel', onPress: () => resolve(false) },
+          { text: 'Setuju & scan', onPress: async () => { await setOcrConsent(); resolve(true) } },
+        ],
+        { cancelable: true, onDismiss: () => resolve(false) },
+      )
+    })
+  }
   const pickImage = async (useCamera: boolean) => {
     const permission = useCamera
       ? await ImagePicker.requestCameraPermissionsAsync()
@@ -59,7 +74,7 @@ export default function AddCardScreen({ navigation }: any) {
         { compress: 0.6, format: SaveFormat.JPEG, base64: true }
       )
       if (manipulated.base64) {
-        await runOCR(manipulated.base64)
+        if (await askOcrConsent()) await runOCR(manipulated.base64)
       } else {
         Alert.alert('Error', 'Gagal memproses gambar.')
       }
