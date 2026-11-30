@@ -2,16 +2,17 @@
 
 Aplikasi mobile untuk menyimpan dan mengelola kartu identitas digital. Scan, simpan, dan akses kartu identitas (KTP, SIM, BPJS, dll) langsung dari smartphone.
 
-**Tech Stack:** React Native · Expo · TypeScript · React Navigation
+**Tech Stack:** React Native · Expo SDK 58 · TypeScript · React Navigation
 
 ## Features
-
-- Scan kartu identitas menggunakan kamera
-- Simpan multiple kartu (KTP, SIM, BPJS, Passport, dll)
+- Foto kartu dari kamera atau galeri, lalu OCR otomatis mengisi nama, nomor, dan field KTP
+- 7 jenis kartu: KTP, SIM, NPWP, BPJS Kesehatan, BPJS TK, KRL, KK
 - Tampilan visual kartu yang mirip aslinya
-- Penyimpanan aman lokal (expo-secure-store)
-- Crop dan manipulasi gambar
-- Navigasi antar screen (home, add, detail)
+- Kunci PIN saat membuka aplikasi
+- Data tersimpan terenkripsi di perangkat (expo-secure-store)
+- Crop dan kompres gambar
+
+> **Privasi:** OCR mengirim foto kartu ke `api.ocr.space` memakai API key demo publik (`OCR_API_KEY` di `src/lib/ocr.ts`). Gambar keluar dari perangkat dan kuota dipakai bersama. Ganti dengan key sendiri atau OCR on-device sebelum dipakai untuk data nyata.
 
 ## Getting Started
 
@@ -23,28 +24,35 @@ npx expo start
 Scan QR code dengan Expo Go di device, atau jalankan di simulator.
 
 ## Project Structure
-
 ```
 src/
-  App.tsx             → Root app dengan navigation
+  App.tsx             → Root app + navigasi (Lock, Home, AddCard, Detail)
   screens/
+    LockScreen.tsx    → Buat atau masukkan PIN
     HomeScreen.tsx    → Daftar kartu tersimpan
+    AddCardScreen.tsx → Foto, OCR, form kartu
+    DetailScreen.tsx  → Detail kartu (field KTP lengkap)
   components/
     CardVisual.tsx    → Komponen visual kartu
   lib/
-    storage.ts       → CRUD operations (secure store)
+    storage.ts        → PIN dan CRUD kartu (secure store)
+    ocr.ts            → OCR via api.ocr.space
   types/
-    card.ts          → TypeScript types untuk ID card
+    card.ts           → CardType, KTPData, IDCard
 ```
-
 ## Dependencies
-
-- `expo-camera` — scan kartu
-- `expo-image-picker` — pilih dari gallery
-- `expo-image-manipulator` — crop/resize
-- `expo-secure-store` — encrypted local storage
-- `@react-navigation/native` — screen navigation
-
+- `expo-image-picker` — ambil foto (kamera) atau pilih dari galeri
+- `expo-image-manipulator` — crop dan kompres
+- `expo-secure-store` — penyimpanan terenkripsi (PIN dan kartu)
+- `@react-navigation/native` — navigasi antar layar
+## Expo Go & EAS Update
+Proyek ini memakai Expo SDK 58. Expo Go di iPhone hanya mendukung SDK terbaru (saat ini 58), jadi proyek dengan SDK lain tidak terbuka di sana.
+- Buka lewat QR dari `npx expo start`, atau lewat entri proyek di tab Projects Expo Go setelah update diterbitkan.
+- Terbitkan update JavaScript tanpa build ulang:
+  ```bash
+  eas update --branch preview --message "pesan" --environment preview
+  ```
+  `--environment` wajib sejak SDK 55. `runtimeVersion` memakai kebijakan `appVersion`, jadi update hanya sampai ke build dengan `version` yang sama di `app.json`.
 ## License
 
 MIT
