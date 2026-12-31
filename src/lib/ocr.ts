@@ -64,7 +64,7 @@ function clean(val: string): string {
  * Parse KTP by splitting each line on the FIRST colon (or similar separator),
  * then matching the left side to known KTP field labels.
  */
-function parseKTP(text: string): KTPData {
+export function parseKTP(text: string): KTPData {
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean)
   const data: KTPData = {}
 

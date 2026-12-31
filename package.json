@@ -5,7 +5,8 @@
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
-    "ios": "expo start --ios"
+    "ios": "expo start --ios",
+    "test": "jest"
   },
   "dependencies": {
     "@react-navigation/native": "^7.0.0",
@@ -22,7 +23,18 @@
     "react-native-screens": "~4.31.0"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
+    "babel-preset-expo": "^58.0.32",
+    "jest": "~30.5.2",
     "typescript": "~6.0.3"
+  },
+  "jest": {
+    "testMatch": [
+      "**/*.test.ts"
+    ],
+    "transformIgnorePatterns": [
+      "/node_modules/(?!expo/virtual)"
+    ]
   }
 }

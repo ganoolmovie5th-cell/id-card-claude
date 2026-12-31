@@ -60,5 +60,8 @@ MIT
 ## QA
 
 ```bash
+npm test
 ./node_modules/.bin/tsc --noEmit
 ```
+
+Tes: `parseKTP` (OCR) dan storage (mock `expo-secure-store`). `parseKTP` sengaja menerima angka 13-15 digit sebagai kandidat NIK.
