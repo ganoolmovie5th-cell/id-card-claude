@@ -1,13 +1,13 @@
-const store = new Map<string, string>();
+const mockStore = new Map<string, string>();
 jest.mock('expo-secure-store', () => ({
-  getItemAsync: jest.fn(async (k: string) => store.get(k) ?? null),
-  setItemAsync: jest.fn(async (k: string, v: string) => { store.set(k, v); }),
+  getItemAsync: jest.fn(async (k: string) => mockStore.get(k) ?? null),
+  setItemAsync: jest.fn(async (k: string, v: string) => { mockStore.set(k, v); }),
 }));
 import { addCard, deleteCard, getCards, getOcrConsent, getPin, saveCards, setOcrConsent, setPin } from './storage';
 import type { IDCard } from '../types/card';
 
 const card = (id: string): IDCard => ({ id, type: 'ktp', name: `n${id}`, number: id, data: {}, createdAt: '2030-01-01' });
-beforeEach(() => store.clear());
+beforeEach(() => mockStore.clear());
 
 describe('storage', () => {
   it('returns [] when nothing is stored', async () => expect(await getCards()).toEqual([]));
